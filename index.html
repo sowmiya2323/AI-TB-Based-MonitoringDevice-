@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Based TB Monitoring System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">+</span><span>TB<span class="brand-light">Care</span></span></div>
+  <nav><a href="#features">Features</a><a href="#about">About</a><button class="nav-btn" onclick="showLogin()">Login</button></nav>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">SMART TREATMENT SUPPORT</span>
+    <h1>Stay on track.<br><em>Feel supported.</em></h1>
+    <p>A simple demonstration portal to help patients track TB medicine schedules and help care teams review dose records.</p>
+    <button class="primary" onclick="showLogin()">Open Dashboard <span>→</span></button>
+    <p class="small-note">Demo project • Sample data only</p>
+  </div>
+  <div class="hero-card">
+    <div class="card-head"><span>Today's medicine plan</span><span class="live-dot">● DEMO</span></div>
+    <div class="dose"><div class="pill-icon">✚</div><div><b>Morning dose</b><small>08:00 AM · Sample schedule</small></div><span class="status done">Taken</span></div>
+    <div class="dose"><div class="pill-icon">✚</div><div><b>Evening dose</b><small>08:00 PM · Sample schedule</small></div><span class="status pending">Pending</span></div>
+    <div class="progress-label"><span>Daily tracking</span><b>50%</b></div><div class="progress"><span></span></div>
+    <p class="card-foot">Follow the schedule prescribed by your healthcare professional.</p>
+  </div>
+</section>
+<section id="features" class="features">
+  <div class="section-title"><span class="eyebrow">ONE PLACE FOR CARE</span><h2>Designed for patients and doctors</h2></div>
+  <div class="feature-grid">
+    <article><div class="feature-icon">▦</div><h3>Patient dashboard</h3><p>View the sample medicine schedule, mark a dose as taken, and review dose history.</p></article>
+    <article><div class="feature-icon">✚</div><h3>Doctor dashboard</h3><p>Review sample patient adherence records and identify missed-dose entries.</p></article>
+    <article><div class="feature-icon">◷</div><h3>Reminder support</h3><p>See scheduled reminders and demo alerts for doses that remain pending.</p></article>
+  </div>
+</section>
+<section id="about" class="about"><div><span class="eyebrow">PROJECT OVERVIEW</span><h2>Supporting regular treatment through timely information.</h2></div><p>This educational prototype demonstrates how a web portal could organize medicine schedules and dose records. It does not diagnose TB, prescribe medicines, or replace medical advice.</p></section>
+</main>
+<footer>AI Based TB Monitoring System <span>Educational prototype · Not for clinical use</span></footer>
+
+<div id="loginModal" class="modal hidden">
+ <div class="modal-box">
+  <button class="close" onclick="hideLogin()">×</button>
+  <span class="eyebrow">DEMO ACCESS</span><h2>Choose your dashboard</h2>
+  <p>Use the sample access buttons to explore the prototype.</p>
+  <div class="login-actions">
+   <button class="primary" onclick="openDashboard('patient')">Patient Dashboard</button>
+   <button class="secondary" onclick="openDashboard('doctor')">Doctor Dashboard</button>
+  </div>
+  <small>No real account or patient information is used.</small>
+ </div>
+</div>
+
+<div id="dashboard" class="dashboard hidden">
+ <div class="dash-top"><div class="brand"><span class="brand-mark">+</span> TB<span class="brand-light">Care</span></div><div><span id="roleLabel">Patient</span><button class="logout" onclick="closeDashboard()">Exit demo</button></div></div>
+ <div class="dash-content">
+  <div class="dash-heading"><div><span class="eyebrow">DEMO WORKSPACE</span><h1 id="dashTitle">Patient dashboard</h1><p id="dashSubtitle">Track your sample medicine schedule.</p></div><span class="demo-tag">SAMPLE DATA</span></div>
+  <div id="patientView">
+   <div class="stats"><div><small>Today's doses</small><strong id="doseCount">2</strong></div><div><small>Marked taken</small><strong id="takenCount">1</strong></div><div><small>Pending</small><strong id="pendingCount">1</strong></div></div>
+   <div class="panel"><div class="panel-title"><h3>Medicine schedule</h3><span>Sample plan</span></div><div id="doseList"></div></div>
+   <div class="panel"><div class="panel-title"><h3>Reminder & family updates</h3></div><p class="notice">Demo reminder: A pending dose can be flagged for review. In a deployed real system, notifications to family members and doctors require a secure backend and an approved messaging service.</p><div id="patientAlert" class="alert">One sample dose is pending. Please follow the schedule prescribed by your doctor.</div></div>
+  </div>
+  <div id="doctorView" class="hidden">
+   <div class="stats"><div><small>Sample patients</small><strong>2</strong></div><div><small>Pending doses</small><strong id="doctorPending">2</strong></div><div><small>Adherence review</small><strong>Required</strong></div></div>
+   <div class="panel"><div class="panel-title"><h3>Patient monitoring</h3><span>Illustrative records</span></div>
+    <div class="table-wrap"><table><thead><tr><th>Patient ID</th><th>Today's record</th><th>Status</th><th>Action</th></tr></thead><tbody>
+    <tr><td>TB-DEMO-001</td><td>1 of 2 doses marked</td><td><span class="status pending">Pending</span></td><td><button class="text-btn" onclick="alert('Demo: patient record opened.')">View record</button></td></tr>
+    <tr><td>TB-DEMO-002</td><td>2 of 2 doses marked</td><td><span class="status done">Complete</span></td><td><button class="text-btn" onclick="alert('Demo: patient record opened.')">View record</button></td></tr>
+    </tbody></table></div>
+   </div>
+   <div class="panel"><div class="panel-title"><h3>Missed-dose review</h3></div><div class="alert">TB-DEMO-001 has a pending sample dose. This is a demonstration alert, not a real notification.</div></div>
+  </div>
+ </div>
+</div>
+<script src="script.js"></script>
+</body></html>
